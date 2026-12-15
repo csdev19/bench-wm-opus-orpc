@@ -1,0 +1,15 @@
+# Hardened Wachiman v2.0.0-beta.4 (Opus 5.5 high) review caller for public benchmark replay repository.
+name: Wachiman review (Opus 5.5)
+on:
+  issue_comment: { types: [created] }
+permissions: { contents: read, pull-requests: write, issues: read, actions: read }
+jobs:
+  review:
+    if: github.actor == 'csdev19'
+    uses: niway-dev/wachiman/.github/workflows/review.yml@v2.0.0-beta.4
+    with:
+      operator: csdev19
+      model: claude-opus-5-5
+      effort: high
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
